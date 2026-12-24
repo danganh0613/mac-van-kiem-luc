@@ -1,0 +1,414 @@
+{
+ "source": "https://polyhaven.com",
+ "license": "CC0 1.0",
+ "textures": {
+  "forest_floor": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "forest_leaves_02": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "leaves_forest_ground": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "brown_mud_leaves_01": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "brown_mud_03": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "mud_forest": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "aerial_grass_rock": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "rocky_trail": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "rock_ground_02": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "snow_02": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "snow_field_aerial": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "dirt_floor": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "gravel_floor_02": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "burned_ground_01": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "cobblestone_floor_04": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "medieval_blocks_02": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "slate_floor_02": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "rock_wall_08": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "rock_face_03": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "cliff_side": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "lichen_rock": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "mossy_stone_wall": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "old_stone_wall": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "japanese_stone_wall": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "castle_brick_01": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "marble_01": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "weathered_planks": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "dark_wooden_planks": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "japanese_wooden_wall": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "japanese_cedar_planks": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "wood_planks_grey": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "bamboo_wall": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "old_wooden_floor_01": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "japanese_cedar_bark": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "sakura_bark": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "pine_bark": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "clay_roof_tiles_02": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "grey_roof_tiles_02": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "thatch_roof_angled": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "white_plaster_rough_01": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "worn_plaster_wall": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "clay_plaster": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "rough_linen": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "velour_velvet": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "brown_leather": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "rusty_metal_02": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "metal_plate": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "grey_roof_tiles": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "ceramic_roof_01": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "lacquered_cherry_wood": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "black_painted_planks": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "bamboo_wall_02": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "quatrefoil_jacquard_fabric": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "dark_rock": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "dark_rock_02": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "mossy_rock": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "moss_wood": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "mossy_cobblestone": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ],
+  "red_plaster_weathered": [
+   "diff.jpg",
+   "nor.jpg",
+   "arm.jpg"
+  ]
+ },
+ "hdri": {
+  "kloppenheim_06_puresky": "kloppenheim_06_puresky.hdr",
+  "kloofendal_misty_morning_puresky": "kloofendal_misty_morning_puresky.hdr",
+  "kloppenheim_02_puresky": "kloppenheim_02_puresky.hdr",
+  "dikhololo_night": "dikhololo_night.hdr",
+  "forest_slope": "forest_slope.hdr",
+  "belfast_sunset_puresky": "belfast_sunset_puresky.hdr",
+  "snow_field_2_puresky": "snow_field_2_puresky.hdr",
+  "spooky_bamboo_morning": "spooky_bamboo_morning.hdr",
+  "small_cave": "small_cave.hdr",
+  "rogland_moonlit_night": "rogland_moonlit_night.hdr"
+ },
+ "sources": {
+  "polyhaven": "https://polyhaven.com (CC0 1.0)",
+  "ambientcg": "https://ambientcg.com (CC0 1.0)"
+ },
+ "ambientcg": {
+  "GlazedTerracotta001": [
+   "diff.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ],
+  "PaintedWood003": [
+   "diff.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ],
+  "Bamboo001A": [
+   "ao.jpg",
+   "diff.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ],
+  "Bamboo001C": [
+   "ao.jpg",
+   "diff.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ],
+  "Metal017": [
+   "diff.jpg",
+   "metal.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ],
+  "Metal058C": [
+   "diff.jpg",
+   "metal.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ],
+  "Metal055A": [
+   "diff.jpg",
+   "metal.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ],
+  "Marble009": [
+   "diff.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ],
+  "Paper001": [
+   "diff.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ],
+  "Ice002": [
+   "diff.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ],
+  "Snow014": [
+   "ao.jpg",
+   "diff.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ],
+  "Rock035": [
+   "ao.jpg",
+   "diff.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ],
+  "Rock020": [
+   "ao.jpg",
+   "diff.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ],
+  "Onyx013": [
+   "diff.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ],
+  "Onyx006": [
+   "diff.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ],
+  "Moss002": [
+   "ao.jpg",
+   "diff.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ],
+  "Ground050": [
+   "ao.jpg",
+   "diff.jpg",
+   "nor.jpg",
+   "rough.jpg"
+  ]
+ }
+}
