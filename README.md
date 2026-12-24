@@ -2,7 +2,7 @@
 
 Game nhập vai hành động kiếm hiệp gốc, chơi một mình ngay trên trình duyệt.
 
-**Chơi: https://danganh0613.github.io/mac-van-kiem-luc/**
+**Chơi: https://macvankiemluc.pages.dev/**
 
 - Cần máy tính có chuột và bàn phím. Nên dùng Chrome.
 - WASD di chuyển, Space lăn né, chuột trái/phải và Q E R T xuất chiêu, F tương tác, Esc mở menu.
