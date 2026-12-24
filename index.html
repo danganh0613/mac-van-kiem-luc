@@ -2,18 +2,119 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#050404" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Mặc Vân" />
+    <meta name="description" content="Mặc Vân Kiếm Lục: phiêu lưu kiếm hiệp một người chơi, chạy ngay trong trình duyệt." />
     <title>Mặc Vân Kiếm Lục</title>
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./icons/icon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <style>
-      html, body { margin: 0; height: 100%; overflow: hidden; background: #050404; }
-      #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
-      #ui { position: fixed; inset: 0; pointer-events: none; user-select: none; }
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #050404; overscroll-behavior: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+      #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+      #ui { position: fixed; inset: 0; pointer-events: none; -webkit-user-select: none; user-select: none; }
+      /* loading screen: drawn before any script or image arrives, removed when the first picture is ready */
+      #boot { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; gap: 30px; padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom); box-sizing: border-box; background: #050404 radial-gradient(ellipse 70% 90% at 50% 46%, #1b1613 0%, #0b0908 55%, #050404 100%); color: #e9dcc0; font-family: Georgia, 'Times New Roman', serif; -webkit-user-select: none; user-select: none; transition: opacity .5s ease; }
+      #boot.off { opacity: 0; pointer-events: none; }
+      #boot svg { width: 132px; height: 132px; flex: none; overflow: visible; }
+      #boot .ink { fill: none; stroke: #d8c9a8; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 96; transition: stroke-dashoffset .45s ease; }
+      #boot h1 { margin: 0 0 10px; font-size: 27px; font-weight: 400; line-height: 1.2; }
+      #boot p { margin: 0; max-width: 19em; font-size: 15px; line-height: 1.5; color: #b6a888; }
+      #boot button { display: none; margin-top: 16px; padding: 12px 22px; min-height: 46px; border: 1px solid #a5392a; border-radius: 3px; background: #7d2519; color: #f6ead0; font: inherit; font-size: 16px; }
+      #boot.stuck button { display: inline-block; }
+      #boot.stuck .ink { opacity: .25; }
+      #boot button:focus-visible { outline: 2px solid #e9dcc0; outline-offset: 3px; }
+      @media (max-width: 480px) and (orientation: portrait) { #boot { flex-direction: column; text-align: center; gap: 22px; } }
+      @media (prefers-reduced-motion: reduce) { #boot, #boot .ink { transition: none; } }
     </style>
-    <script type="module" crossorigin src="./assets/index-DPxsMdjV.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BNZaJM_M.css">
+    <script type="module" crossorigin src="./assets/index-CWPB1an6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CDlt_S-7.css">
   </head>
   <body>
     <canvas id="game"></canvas>
     <div id="ui"></div>
+    <div id="boot" role="status" aria-live="polite">
+      <svg viewBox="0 0 132 132" aria-hidden="true">
+        <circle cx="66" cy="66" r="59" fill="none" stroke="#2a2420" stroke-width="1.5" />
+        <!-- one brush stroke around the seal: two strokes of different weight, a little off centre -->
+        <circle class="ink" cx="66" cy="66" r="59" pathLength="100" stroke-width="5" transform="rotate(-96 66 66)" />
+        <circle class="ink" cx="67.5" cy="67" r="59" pathLength="100" stroke-width="2.5" opacity=".55" transform="rotate(-90 66 66)" />
+        <g transform="translate(34 34)">
+          <path fill="#a92b1d" d="M10.6 10.2 31 9.2l22.4.6.8 21.4-.6 22.6-22 .4-21.4-.6-.4-22z" />
+          <g fill="none" stroke="#f3e6cb" stroke-linecap="round" stroke-width="2.6">
+            <path d="M25.5 24.5c-4.6-4.8-11.4-1-9.6 3.9 1.4 3.6 6 2.4 5.6-.8" />
+            <path d="M26 33.5H15.5M38.5 22H48.5" />
+            <path d="M38.5 31c4.6 4.8 11.4 1 9.6-3.9-1.4-3.6-6-2.4-5.6.8" />
+            <path d="M24.5 41.5h15M32 43v6.500" stroke-width="3" />
+          </g>
+          <path fill="#f3e6cb" d="M32 12.5l2.300 4.200V40h-4.6V16.700z" />
+        </g>
+      </svg>
+      <div>
+        <h1>Mặc Vân Kiếm Lục</h1>
+        <p id="boot-text">Đang mài mực…</p>
+        <button id="boot-again" type="button">Tải lại trò chơi</button>
+      </div>
+    </div>
+    <script>
+      // Loading screen. The game reports through window.__mvBoot (src/gfx/boot.ts); anything that goes wrong before the
+      // first picture ends in a sentence and a button instead of a black page.
+      (function () {
+        var box = document.getElementById('boot');
+        var text = document.getElementById('boot-text');
+        var ink = box.querySelectorAll('.ink');
+        var ready = false, stuck = false, best = 0, slow = 0;
+        function draw(k) {
+          best = Math.max(best, Math.min(1, k));
+          for (var i = 0; i < ink.length; i++) ink[i].style.strokeDashoffset = String(100 - 100 * best);
+        }
+        function show() { box.style.display = ''; box.className = stuck ? 'stuck' : ''; }
+        function fail(message) {
+          if (ready || stuck) return;
+          stuck = true;
+          clearTimeout(slow);
+          text.textContent = message;
+          show();
+        }
+        document.getElementById('boot-again').onclick = function () { location.reload(); };
+        window.__mvBoot = {
+          step: function (message, k) { if (ready || stuck) return; text.textContent = message; draw(k); },
+          done: function () {
+            if (ready || stuck) return;
+            ready = true;
+            clearTimeout(slow);
+            draw(1);
+            box.className = 'off';
+            setTimeout(function () { if (ready) box.style.display = 'none'; }, 600);
+          },
+          fail: fail,
+          // the graphics chip was taken away while playing: say so, offer a reload when it does not come back
+          lost: function () {
+            ready = false; stuck = false;
+            text.textContent = 'Thiết bị vừa thu hồi bộ nhớ đồ họa. Đang vẽ lại…';
+            show();
+            slow = setTimeout(function () { fail('Chưa vẽ lại được. Tiến độ cốt truyện vẫn còn nguyên, hãy tải lại trò chơi.'); }, 6000);
+          },
+        };
+        draw(0.06);
+        slow = setTimeout(function () { if (!ready && !stuck) text.textContent = 'Mạng hơi chậm, vẫn đang tải…'; }, 15000);
+        window.addEventListener('error', function (e) {
+          var t = e.target;
+          if (t && t.tagName === 'SCRIPT') fail('Không tải được trò chơi. Hãy kiểm tra mạng rồi thử lại.');
+          else if (e.message && !document.getElementById('ui').childElementCount) fail('Trò chơi không khởi động được trên trình duyệt này. Hãy cập nhật trình duyệt rồi thử lại.');
+        }, true);
+        var gl = null;
+        try {
+          gl = document.createElement('canvas').getContext('webgl2');
+        } catch (err) { gl = null; }
+        if (!gl) fail('Trình duyệt này không có WebGL 2 nên chưa chơi được. Hãy cập nhật, hoặc mở bằng Chrome, Safari hay Edge bản mới.');
+        else if (gl.getExtension('WEBGL_lose_context')) gl.getExtension('WEBGL_lose_context').loseContext();
+      })();
+    </script>
   </body>
 </html>
