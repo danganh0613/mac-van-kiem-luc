@@ -14,6 +14,8 @@
     <link rel="icon" href="./icons/icon-48.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="./icons/icon-180.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
+    <!-- the game's Han font (seals, skill glyphs; src/core/icons.ts): fetched beside the code instead of after it. A hint only: it holds no paint. -->
+    <link rel="preload" href="./assets/mvkl-han-CzxOCo85.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       html, body { margin: 0; height: 100%; overflow: hidden; background: #050404; overscroll-behavior: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
       #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
@@ -36,11 +38,16 @@
       #boot-count { font-variant-numeric: tabular-nums; }
       #boot #boot-note { margin-top: 12px; max-width: 24em; font-size: 13px; color: #8f836b; }
       #boot #boot-note:empty { display: none; }
-      #boot button { display: none; margin-top: 16px; padding: 12px 22px; min-height: 46px; border: 1px solid #a5392a; border-radius: 3px; background: #7d2519; color: #f6ead0; font: inherit; font-size: 16px; }
-      #boot.stuck button { display: inline-block; }
-      #boot.stuck .ink { opacity: .25; }
-      #boot.stuck .turn { display: none; }
+      #boot-acts { display: none; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      #boot.stuck #boot-acts { display: flex; }
+      #boot button { padding: 11px 20px; min-height: 46px; border: 1px solid #a5392a; border-radius: 3px; background: #7d2519; color: #f6ead0; font: inherit; font-size: 16px; cursor: pointer; }
+      #boot #boot-more { border-color: #5c4d3c; background: transparent; color: #e9dcc0; }
+      #boot button[hidden] { display: none; }
       #boot button:focus-visible { outline: 2px solid #e9dcc0; outline-offset: 3px; }
+      /* given up: nothing is loading any more, so nothing may look as if it were. The stroke around the seal and the
+         drop of ink go; the seal stays in its plain circle, next to the sentence and the buttons. */
+      #boot.stuck .ink, #boot.stuck .turn { display: none; }
+      #boot.stuck p { max-width: 23em; }
       /* title screen: the menu is up before the scene behind it; this small line says the scene is still coming */
       #boot-hint { position: fixed; z-index: 99999; right: calc(22px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; color: #9c8f74; font: 13px/1.4 Georgia, 'Times New Roman', serif; font-variant-numeric: tabular-nums; pointer-events: none; opacity: 0; transition: opacity .4s ease; -webkit-user-select: none; user-select: none; }
       #boot-hint.on { opacity: 1; }
@@ -49,13 +56,13 @@
       #boot-hint.on i { animation-play-state: running; }
       #boot-hint i::before { border-width: 1.5px; }
       #boot-hint i::after { width: 4px; height: 4px; margin-left: -2px; top: -1.5px; }
-      @media (max-width: 480px) and (orientation: portrait) { #boot { flex-direction: column; text-align: center; gap: 26px; } #boot p { margin-left: auto; margin-right: auto; } }
+      @media (max-width: 480px) and (orientation: portrait) { #boot { flex-direction: column; text-align: center; gap: 26px; } #boot p { margin-left: auto; margin-right: auto; } #boot-acts { justify-content: center; } }
       @media (prefers-reduced-motion: reduce) {
         #boot, #boot.off, #boot .ink, #boot-hint { transition: none; }
         #boot .turn, #boot-hint i { animation: boot-breathe 1.6s ease-in-out infinite alternate; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-CGYA8iUo.js"></script>
+    <script type="module" crossorigin src="./assets/index-B_fqVsAE.js"></script>
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -85,13 +92,14 @@
         <h1 id="boot-head">Mặc Vân Kiếm Lục</h1>
         <p><span id="boot-text" role="status" aria-live="polite">Đang mài mực…</span> <span id="boot-count" aria-hidden="true"></span></p>
         <p id="boot-note" role="status" aria-live="polite"></p>
-        <button id="boot-again" type="button">Tải lại trò chơi</button>
+        <div id="boot-acts"><button id="boot-again" type="button">Tải lại trò chơi</button><button id="boot-more" type="button" hidden></button></div>
       </div>
     </div>
     <div id="boot-hint" aria-hidden="true"><b><i></i></b><span></span></div>
     <script>
       // Loading screen. The game reports through window.__mvBoot (src/gfx/boot.ts); anything that goes wrong before the
-      // first picture ends in a sentence and a button instead of a black page.
+      // first picture ends in a sentence and a button instead of a black page. (A browser that cannot draw the game
+      // gets its sentence, its buttons and the help behind them from src/gfx/gpuhelp.ts.)
       (function () {
         var NAME = 'Mặc Vân Kiếm Lục';
         var box = document.getElementById('boot');
@@ -101,6 +109,15 @@
         var note = document.getElementById('boot-note');
         var hint = document.getElementById('boot-hint');
         var ink = box.querySelectorAll('.ink');
+        // the two buttons of a stuck screen: [element, what it does (null = reload the page)]
+        var acts = [[document.getElementById('boot-again'), null], [document.getElementById('boot-more'), null]];
+        function button(i, spec, label) {
+          var el = acts[i][0];
+          acts[i][1] = spec || null;
+          el.textContent = spec ? spec.label : label;
+          el.hidden = !(spec || label);
+          el.onclick = function () { var a = acts[i][1]; if (a) a.run(el); else location.reload(); };
+        }
         // shown: the screen is in front. opened: the first picture of this visit has been shown (errors after that are
         // the game's own business). stuck: it ended in a sentence and a reload button.
         var shown = true, opened = false, stuck = false, best = 0, slow = 0, hide = 0, heard = false;
@@ -108,7 +125,9 @@
           best = Math.max(best, Math.min(1, k));
           for (var i = 0; i < ink.length; i++) ink[i].style.strokeDashoffset = String(100 - 100 * best);
         }
-        function fail(message) {
+        // `more` (optional): { note, first: { label, run(button) }, second: { label, run(button) } }. Without it there
+        // is one button, which loads the page again.
+        function fail(message, more) {
           if (opened || stuck) return;
           stuck = true;
           shown = true;
@@ -116,7 +135,9 @@
           clearTimeout(hide);
           text.textContent = message;
           count.textContent = '';
-          note.textContent = '';
+          note.textContent = (more && more.note) || '';
+          button(0, more && more.first, 'Tải lại trò chơi');
+          button(1, more && more.second, '');
           box.style.display = '';
           box.className = 'stuck';
         }
@@ -137,7 +158,7 @@
           }
           box.className = '';
         }
-        document.getElementById('boot-again').onclick = function () { location.reload(); };
+        button(0, null, 'Tải lại trò chơi');
         window.__mvBoot = {
           // `k` 0..1 fills the ring (it never runs backwards within one wait); `detail` is the counter ("12 / 40")
           step: function (message, k, detail) {
@@ -157,6 +178,8 @@
             hide = setTimeout(function () { if (!shown) box.style.display = 'none'; }, 600);
           },
           fail: fail,
+          // a stuck screen goes back to loading: what it waited for is there after all
+          retry: function (message) { if (stuck) { stuck = false; front(message); } },
           // in front again: a zone change, entering or leaving the survival mode
           cover: function (message, heading) { if (!stuck) front(message, heading); },
           // a calm second line for a wait that turns out long ('' takes it away)
@@ -183,9 +206,13 @@
           if (t && t.tagName === 'SCRIPT') fail('Không tải được trò chơi. Hãy kiểm tra mạng rồi thử lại.');
           else if (e.message && !document.getElementById('ui').childElementCount) fail('Trò chơi không khởi động được trên trình duyệt này. Hãy cập nhật trình duyệt rồi thử lại.');
         }, true);
-        // (whether the browser has WebGL 2 at all is found out by the game itself, src/start.ts: a context made here
-        // just to ask costs a second or more before the first paint where the browser draws without a graphics card)
+        // (whether the browser can draw the game is asked after the first paint, src/main.ts → src/gfx/gpuhelp.ts: a
+        // context made here just to ask costs a second before that paint where the browser draws without a graphics card)
       })();
+    </script>
+    <!-- a browser from before 2018 runs none of the game's files: it gets the sentence instead of a wait without end -->
+    <script nomodule>
+      window.__mvBoot.fail('Trình duyệt này đã cũ nên chưa chạy được trò chơi. Hãy cập nhật, hoặc mở trò chơi bằng Chrome, Edge, Cốc Cốc, Firefox hay Safari bản mới.');
     </script>
   </body>
 </html>
