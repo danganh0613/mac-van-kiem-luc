@@ -62,7 +62,7 @@
         #boot .turn, #boot-hint i { animation: boot-breathe 1.6s ease-in-out infinite alternate; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-DCHoR-NK.js"></script>
+    <script type="module" crossorigin src="./assets/index-BtEaSVEp.js"></script>
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -190,12 +190,13 @@
             hint.className = message && !shown ? 'on' : '';
           },
           shown: function () { return shown; },
-          // the graphics chip was taken away while playing: say so, offer a reload when it does not come back
+          // The graphics chip was taken away while playing: say so, offer a reload when it does not come back. A driver
+          // reset on Windows takes 10 to 15 s, and the picture may still come back after that (retry).
           lost: function () {
             if (stuck) return;
             front('Thiết bị vừa thu hồi bộ nhớ đồ họa. Đang vẽ lại…');
             opened = false;
-            slow = setTimeout(function () { fail('Chưa vẽ lại được. Tiến độ cốt truyện vẫn còn nguyên, hãy tải lại trò chơi.'); }, 6000);
+            slow = setTimeout(function () { fail('Chưa vẽ lại được. Tiến độ cốt truyện vẫn còn nguyên, hãy tải lại trò chơi.'); }, 25000);
           },
         };
         draw(0.06);
