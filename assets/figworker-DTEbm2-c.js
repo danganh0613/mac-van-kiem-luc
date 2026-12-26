@@ -1,0 +1,1 @@
+const t=self;let s=null;t.onmessage=r=>{const e=r.data;if("lite"in e){globalThis.FIGURE_LITE=e.lite,s=import("./hbuild-C34RSbD1.js"),s.then(()=>t.postMessage({ready:!0}));return}s?.then(i=>{try{const{figure:o,move:g}=i.packFigure(i.figureGeometry(e.spec));i.forgetFigures(),t.postMessage({id:e.id,figure:o},g)}catch{t.postMessage({id:e.id,figure:null})}})};
