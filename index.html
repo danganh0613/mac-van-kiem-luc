@@ -70,7 +70,88 @@
         #boot-hint i { animation: boot-breathe 1.6s ease-in-out infinite alternate; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-axmKSV4H.js"></script>
+    <script>
+      // A phone held upright. Many phones never turn the page (rotation lock, Mi Browser, the built-in browsers of apps), so
+      // the game does not wait for it: on a touch device whose page loads upright this page becomes a thin outer page with
+      // one frame of the same address, and the frame lies on its side (the game's top at the phone's right edge). The game
+      // in the frame is an ordinary sideways window and knows nothing of it; the browser itself maps every touch into the
+      // turned frame. When the page does turn, the frame stands straight again and fills it, without a new load.
+      // What belongs to the whole screen (fullscreen, turning lock, installing) is asked of the outer page: hostWindow() in
+      // src/core/device.ts. ?ngang=0 keeps the upright page as it is (development and tests).
+      (function () {
+        var ID = 'mv-ngang', framed = false;
+        try { framed = !!window.frameElement && window.frameElement.id === ID; } catch (e) { /* inside a page of another site: not our frame */ }
+        if (framed) return;
+        // The browser may offer to install the game before the game's own code is here: kept for src/ui/touch/screen.ts.
+        window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__mvInstall = e; });
+        var q = new URLSearchParams(location.search), t = q.get('touch');
+        // (the same question as detect() in src/core/device.ts)
+        var touch = t === '1' || (t !== '0' && navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches);
+        if (!touch || innerHeight <= innerWidth || q.get('ngang') === '0') return;
+
+        // Everything after this script becomes the text of one hidden element: none of the game runs out here.
+        document.write('<plaintext style="display:none">');
+        document.addEventListener('DOMContentLoaded', function () {
+          var rest = document.querySelector('plaintext');
+          if (rest) rest.remove();
+        });
+        q.set('ngang', '1'); // (a browser shows no frame that has the address of the page around it)
+        var frame = document.createElement('iframe');
+        frame.id = ID;
+        frame.title = document.title;
+        frame.allow = 'autoplay; fullscreen; gamepad; clipboard-write; screen-wake-lock';
+        frame.style.cssText = 'position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#050404';
+        // measures the notch and the bars of the phone: a frame is not told about them (or, on an iPhone, unturned)
+        var probe = document.createElement('div');
+        probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
+        document.documentElement.style.touchAction = 'pan-x pan-y'; // (never a zoom; the lists in the frame may still scroll)
+        document.body.appendChild(probe);
+
+        var seen = '', wide = 0, timers = [];
+        // for src/ui/scale.ts: is the frame on its side, and how much of it lies under a notch or a bar (left, right, top, bottom)
+        window.__mvFrame = { turned: false, insets: [0, 0, 0, 0] };
+        function lay() {
+          var w = innerWidth, h = innerHeight, c = getComputedStyle(probe);
+          var l = parseFloat(c.paddingLeft) || 0, r = parseFloat(c.paddingRight) || 0, a = parseFloat(c.paddingTop) || 0, b = parseFloat(c.paddingBottom) || 0;
+          var key = [w, h, l, r, a, b].join();
+          if (key === seen) return;
+          // an upright page that only got lower while the player types: the keyboard is up, the phone was not turned
+          var typing = null;
+          try { typing = frame.contentDocument && frame.contentDocument.activeElement; } catch (e) { /* still loading */ }
+          if (w === wide && typing && /^(text|search)$/.test(typing.type || '')) return;
+          seen = key;
+          wide = w;
+          var up = h > w, s = frame.style;
+          if (up) {
+            // clear of the notch and the bars, which lie across the short sides of the game
+            s.width = Math.floor(h - a - b) + 'px';
+            s.height = Math.floor(w - l - r) + 'px';
+            s.transform = 'translate(' + Math.floor(w - r) + 'px,' + Math.ceil(a) + 'px) rotate(90deg)';
+          } else {
+            s.width = w + 'px';
+            s.height = h + 'px';
+            s.transform = 'none';
+          }
+          window.__mvFrame = { turned: up, insets: up ? [0, 0, 0, 0] : [l, r, a, b] };
+          // (a turned page often gives the frame the very same size, and then nothing would tell the game about the notch)
+          if (frame.contentWindow) try { frame.contentWindow.dispatchEvent(new Event('resize')); } catch (e) { /* still loading */ }
+        }
+        // phones report a new size late, or without an event (see installUiScale in src/ui/scale.ts)
+        function later() {
+          lay();
+          timers.forEach(clearTimeout);
+          timers = [60, 200, 500, 1000].map(function (ms) { return setTimeout(function () { if (scrollX || scrollY) scrollTo(0, 0); lay(); }, ms); });
+        }
+        ['resize', 'orientationchange', 'pageshow'].forEach(function (n) { window.addEventListener(n, later); });
+        ['fullscreenchange', 'webkitfullscreenchange', 'visibilitychange'].forEach(function (n) { document.addEventListener(n, later); });
+        if (window.visualViewport) visualViewport.addEventListener('resize', later);
+        lay();
+        frame.src = location.pathname + '?' + q;
+        frame.addEventListener('load', function () { frame.focus(); lay(); }); // (keys go to the game)
+        document.body.appendChild(frame);
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-Cw8CEebz.js"></script>
   </head>
   <body>
     <canvas id="game"></canvas>
