@@ -10,9 +10,8 @@
     <meta name="apple-mobile-web-app-title" content="Mặc Vân" />
     <meta name="description" content="Mặc Vân Kiếm Lục: nhập vai hành động võ hiệp huyền ảo, một người chơi, chạy ngay trong trình duyệt." />
     <title>Mặc Vân Kiếm Lục</title>
-    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
-    <link rel="icon" href="./icons/icon-48.png" type="image/png" sizes="48x48" />
-    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <link rel="icon" href="./icons/mvkl-tab.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="./icons/mvkl-180.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <!-- the game's Han font (seals, skill glyphs; src/core/icons.ts): fetched beside the code instead of after it. A hint only: it holds no paint. -->
     <link rel="preload" href="./assets/mvkl-han-BQK32elG.woff2" as="font" type="font/woff2" crossorigin />
@@ -20,77 +19,68 @@
       html, body { margin: 0; height: 100%; overflow: hidden; background: #050404; overscroll-behavior: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
       #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
       #ui { position: fixed; inset: 0; pointer-events: none; -webkit-user-select: none; user-select: none; }
-      /* loading screen: drawn before any script or image arrives, taken away when the picture is ready, and put in
-         front again for every zone change. Everything that moves in it is a transform or an opacity, so the browser's
+      /* loading screen: up before any script arrives, taken away when the picture is ready, and put in front again for
+         every zone change. The painting with the name (src/ui/art/boot, from tools/app-icons.mjs) lies over a few bytes of
+         itself, so there is never a black page. Everything that moves is a transform or an opacity, so the browser's
          compositor keeps it moving while the page itself is busy building a scene. */
-      #boot { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; gap: 34px; padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom); box-sizing: border-box; background: #050404 radial-gradient(ellipse 70% 90% at 50% 46%, #1b1613 0%, #0b0908 55%, #050404 100%); color: #e9dcc0; font-family: Georgia, 'Times New Roman', serif; -webkit-user-select: none; user-select: none; transition: opacity .16s ease; }
+      #boot { position: fixed; inset: 0; z-index: 100000; overflow: hidden; background: #0c1114 url(data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAAAwBgCdASokABUAPu1qq1CppaOiqqgBMB2JZwC/sBZu2Ach/iQ/FmJDnTPMkSiWhn81gK7L+C4nKYNwAP7w01adJ4n9FcWLDlYIFiYLsApeLkBLG55oCquG87tV7EEm8KgHJrBw69w4rbH7AYrkVHTDcbzYTuvN40YFa7lyvlRbHxK/m4AW8d0KUSBEC/WUbvVkoqHMwSIoF7PGfV0ssodiWejNH1LtdFqlZxOvhrwrsAcWAB/UvzQE+JzIRlNuAu9IAAAA) center / cover; color: #f0e2c0; font-family: Georgia, 'Times New Roman', serif; -webkit-user-select: none; user-select: none; transition: opacity .16s ease; }
       #boot.off { opacity: 0; pointer-events: none; transition: opacity .45s ease; }
-      #boot .seal { position: relative; width: 132px; height: 132px; flex: none; }
-      #boot svg { display: block; width: 132px; height: 132px; overflow: visible; }
-      #boot .ink { fill: none; stroke: #d8c9a8; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 96; transition: stroke-dashoffset .45s ease; }
-      #boot .turn, #boot-hint i { position: absolute; inset: -11px; border-radius: 50%; will-change: transform; animation: boot-turn 2.2s linear infinite; }
-      #boot .turn::before, #boot-hint i::before { content: ''; position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%; border: 2px solid transparent; border-top-color: rgba(216, 201, 168, .5); transform: rotate(-45deg); }
-      #boot .turn::after, #boot-hint i::after { content: ''; position: absolute; left: 50%; top: -2px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #e9dcc0; }
+      #boot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+      /* the words stand under the name of the painting, in its mist */
+      #boot-words { position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 32%; padding: 48px calc(24px + env(safe-area-inset-right)) calc(max(18px, 6vh) + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left)); text-align: center; background: linear-gradient(0deg, rgba(5, 8, 10, .86), rgba(5, 8, 10, .5) 55%, rgba(5, 8, 10, 0)); }
+      #boot h1 { margin: 0 0 6px; font-size: 24px; font-weight: 400; line-height: 1.2; color: #f7dfa0; }
+      #boot h1.is-name { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* the painting says it */
+      #boot p { margin: 0; max-width: 26em; font-size: 15px; line-height: 1.5; color: #e4d8bc; }
+      #boot-count { font-variant-numeric: tabular-nums; color: #c3b590; }
+      #boot-bar { position: relative; width: min(420px, 72vw); height: 3px; margin-top: 12px; overflow: hidden; border-radius: 2px; background: rgba(240, 226, 192, .2); }
+      #boot-bar i { position: absolute; inset: 0; border-radius: 2px; background: linear-gradient(90deg, #8d6a2c, #e9c46f); transform: scaleX(.04); transform-origin: 0 50%; transition: transform .45s ease; }
+      /* a glint running along the line: the sign that nothing has stopped */
+      #boot-bar b { position: absolute; top: 0; bottom: 0; left: 0; width: 30%; background: linear-gradient(90deg, rgba(255, 244, 214, 0), rgba(255, 244, 214, .85), rgba(255, 244, 214, 0)); will-change: transform; animation: boot-run 1.9s linear infinite; }
+      @keyframes boot-run { from { transform: translateX(-100%); } to { transform: translateX(334%); } }
       @keyframes boot-turn { to { transform: rotate(360deg); } }
       @keyframes boot-breathe { from { opacity: .25; } to { opacity: 1; } }
-      #boot h1 { margin: 0 0 10px; font-size: 27px; font-weight: 400; line-height: 1.2; }
-      #boot p { margin: 0; max-width: 19em; font-size: 15px; line-height: 1.5; color: #b6a888; }
-      #boot-count { font-variant-numeric: tabular-nums; }
-      #boot #boot-note { margin-top: 12px; max-width: 24em; font-size: 13px; color: #8f836b; }
+      #boot #boot-note { margin-top: 10px; font-size: 13px; color: #c3b590; }
       #boot #boot-note:empty { display: none; }
-      #boot-acts { display: none; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      #boot-acts { display: none; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
       #boot.stuck #boot-acts { display: flex; }
       #boot button { padding: 11px 20px; min-height: 46px; border: 1px solid #a5392a; border-radius: 3px; background: #7d2519; color: #f6ead0; font: inherit; font-size: 16px; cursor: pointer; }
-      #boot #boot-more { border-color: #5c4d3c; background: transparent; color: #e9dcc0; }
+      #boot #boot-more { border-color: #a08a5c; background: rgba(5, 8, 10, .6); color: #f0e2c0; }
       #boot button[hidden] { display: none; }
-      #boot button:focus-visible { outline: 2px solid #e9dcc0; outline-offset: 3px; }
-      /* given up: nothing is loading any more, so nothing may look as if it were. The stroke around the seal and the
-         drop of ink go; the seal stays in its plain circle, next to the sentence and the buttons. */
-      #boot.stuck .ink, #boot.stuck .turn { display: none; }
-      #boot.stuck p { max-width: 23em; }
+      #boot button:focus-visible { outline: 2px solid #f0e2c0; outline-offset: 3px; }
+      /* ready, and the browser gives no sound before the player has touched the page: that touch opens the game */
+      #boot.ask { cursor: pointer; }
+      #boot.ask #boot-bar { visibility: hidden; }
+      #boot.ask #boot-text { font-size: 21px; color: #f7dfa0; animation: boot-breathe 1.5s ease-in-out infinite alternate; }
+      /* given up: nothing is loading any more, so nothing may look as if it were */
+      #boot.stuck #boot-bar { display: none; }
+      #boot.stuck #boot-words { background: linear-gradient(0deg, rgba(5, 8, 10, .94), rgba(5, 8, 10, .82) 70%, rgba(5, 8, 10, 0)); }
+      #boot.stuck p { max-width: 34em; }
+      @media (max-height: 480px) { #boot-words { padding-top: 26px; padding-bottom: calc(14px + env(safe-area-inset-bottom)); } #boot h1 { font-size: 20px; margin-bottom: 2px; } #boot p { font-size: 14px; } #boot-bar { margin-top: 8px; } }
       /* title screen: the menu is up before the scene behind it; this small line says the scene is still coming */
       #boot-hint { position: fixed; z-index: 99999; right: calc(22px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; color: #9c8f74; font: 13px/1.4 Georgia, 'Times New Roman', serif; font-variant-numeric: tabular-nums; pointer-events: none; opacity: 0; transition: opacity .4s ease; -webkit-user-select: none; user-select: none; }
       #boot-hint.on { opacity: 1; }
       #boot-hint b { position: relative; width: 16px; height: 16px; flex: none; }
-      #boot-hint i { inset: 0; animation-play-state: paused; }
+      #boot-hint i { position: absolute; inset: 0; border-radius: 50%; will-change: transform; animation: boot-turn 2.2s linear infinite; animation-play-state: paused; }
       #boot-hint.on i { animation-play-state: running; }
-      #boot-hint i::before { border-width: 1.5px; }
-      #boot-hint i::after { width: 4px; height: 4px; margin-left: -2px; top: -1.5px; }
-      @media (max-width: 480px) and (orientation: portrait) { #boot { flex-direction: column; text-align: center; gap: 26px; } #boot p { margin-left: auto; margin-right: auto; } #boot-acts { justify-content: center; } }
+      #boot-hint i::before { content: ''; position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%; border: 1.5px solid transparent; border-top-color: rgba(216, 201, 168, .5); transform: rotate(-45deg); }
+      #boot-hint i::after { content: ''; position: absolute; left: 50%; top: -1.5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #e9dcc0; }
       @media (prefers-reduced-motion: reduce) {
-        #boot, #boot.off, #boot .ink, #boot-hint { transition: none; }
-        #boot .turn, #boot-hint i { animation: boot-breathe 1.6s ease-in-out infinite alternate; }
+        #boot, #boot.off, #boot-bar i, #boot-hint { transition: none; }
+        #boot-bar b { width: 100%; animation: boot-breathe 1.6s ease-in-out infinite alternate; }
+        #boot-hint i { animation: boot-breathe 1.6s ease-in-out infinite alternate; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-B0XFyQrY.js"></script>
+    <script type="module" crossorigin src="./assets/index-DAMoEco6.js"></script>
   </head>
   <body>
     <canvas id="game"></canvas>
     <div id="ui"></div>
     <div id="boot">
-      <div class="seal" aria-hidden="true">
-        <svg viewBox="0 0 132 132">
-          <circle cx="66" cy="66" r="59" fill="none" stroke="#2a2420" stroke-width="1.5" />
-          <!-- one brush stroke around the seal: two strokes of different weight, a little off centre -->
-          <circle class="ink" cx="66" cy="66" r="59" pathLength="100" stroke-width="5" transform="rotate(-96 66 66)" />
-          <circle class="ink" cx="67.5" cy="67" r="59" pathLength="100" stroke-width="2.5" opacity=".55" transform="rotate(-90 66 66)" />
-          <g transform="translate(34 34)">
-            <path fill="#a92b1d" d="M10.6 10.2 31 9.2l22.4.6.8 21.4-.6 22.6-22 .4-21.4-.6-.4-22z" />
-            <g fill="none" stroke="#f3e6cb" stroke-linecap="round" stroke-width="2.6">
-              <path d="M25.5 24.5c-4.6-4.8-11.4-1-9.6 3.9 1.4 3.6 6 2.4 5.6-.8" />
-              <path d="M26 33.5H15.5M38.5 22H48.5" />
-              <path d="M38.5 31c4.6 4.8 11.4 1 9.6-3.9-1.4-3.6-6-2.4-5.6.8" />
-              <path d="M24.5 41.5h15M32 43v6.500" stroke-width="3" />
-            </g>
-            <path fill="#f3e6cb" d="M32 12.5l2.300 4.200V40h-4.6V16.700z" />
-          </g>
-        </svg>
-        <!-- a drop of ink circling the seal: the sign that nothing has stopped -->
-        <div class="turn"></div>
-      </div>
-      <div>
-        <h1 id="boot-head">Mặc Vân Kiếm Lục</h1>
+      <picture><source media="(max-width: 1100px) and (orientation: landscape)" srcset="./assets/boot-small-DxkbB-LC.webp" /><img src="./assets/boot-h_7zglZ_.webp" alt="" fetchpriority="high" decoding="async" /></picture>
+      <div id="boot-words">
+        <h1 id="boot-head" class="is-name">Mặc Vân Kiếm Lục</h1>
         <p><span id="boot-text" role="status" aria-live="polite">Đang mài mực…</span> <span id="boot-count" aria-hidden="true"></span></p>
+        <div id="boot-bar" aria-hidden="true"><i></i><b></b></div>
         <p id="boot-note" role="status" aria-live="polite"></p>
         <div id="boot-acts"><button id="boot-again" type="button">Tải lại trò chơi</button><button id="boot-more" type="button" hidden></button></div>
       </div>
@@ -108,7 +98,7 @@
         var count = document.getElementById('boot-count');
         var note = document.getElementById('boot-note');
         var hint = document.getElementById('boot-hint');
-        var ink = box.querySelectorAll('.ink');
+        var bar = document.querySelector('#boot-bar i');
         // the two buttons of a stuck screen: [element, what it does (null = reload the page)]
         var acts = [[document.getElementById('boot-again'), null], [document.getElementById('boot-more'), null]];
         function button(i, spec, label) {
@@ -120,10 +110,12 @@
         }
         // shown: the screen is in front. opened: the first picture of this visit has been shown (errors after that are
         // the game's own business). stuck: it ended in a sentence and a reload button.
+        // gate: what stands between "ready" and the first picture (the music, src/audio/index.ts); waiting: it is being asked.
+        var gate = null, waiting = false;
         var shown = true, opened = false, stuck = false, best = 0, slow = 0, hide = 0, heard = false;
         function draw(k) {
           best = Math.max(best, Math.min(1, k));
-          for (var i = 0; i < ink.length; i++) ink[i].style.strokeDashoffset = String(100 - 100 * best);
+          bar.style.transform = 'scaleX(' + best + ')';
         }
         // `more` (optional): { note, first: { label, run(button) }, second: { label, run(button) } }. Without it there
         // is one button, which loads the page again.
@@ -141,13 +133,59 @@
           box.style.display = '';
           box.className = 'stuck';
         }
+        function open() {
+          if (!shown || stuck) return;
+          gate = null;
+          waiting = false;
+          shown = false;
+          opened = true;
+          clearTimeout(slow);
+          draw(1);
+          box.className = 'off';
+          hide = setTimeout(function () { if (!shown) box.style.display = 'none'; }, 600);
+        }
+        // Everything stands. The game opens together with its music: at once where the browser lets the page sound by
+        // itself, otherwise with the first click, tap or key, which is what the browser waits for too.
+        function ask() {
+          waiting = true;
+          clearTimeout(slow);
+          draw(1);
+          var g = gate, asked = false;
+          function next() {
+            if (asked || !waiting || stuck) return;
+            asked = true;
+            if (g.sounding()) return open();
+            var touch = window.matchMedia('(pointer: coarse)').matches;
+            text.textContent = touch ? 'Chạm để vào game' : 'Bấm chuột hoặc phím bất kỳ để vào game';
+            count.textContent = '';
+            note.textContent = '';
+            box.className = 'ask';
+            function enter(e) {
+              // (keys that are no permission to sound: the browser does not count them)
+              if (e.type === 'keydown' && (e.repeat || /^(Escape|Tab|Shift|Control|Alt|Meta|CapsLock|F\d+)$/.test(e.key))) return;
+              e.preventDefault();
+              e.stopPropagation();
+              box.removeEventListener('click', enter);
+              window.removeEventListener('keydown', enter, true);
+              var late = setTimeout(open, 600);
+              g.enter().then(function () { clearTimeout(late); open(); }, open);
+            }
+            box.addEventListener('click', enter);
+            window.addEventListener('keydown', enter, true);
+          }
+          // the music is on its way since the start; a slow line is not waited for long (the composed score plays meanwhile)
+          setTimeout(next, g.sounding() ? 2500 : 5000);
+          g.ready.then(next, next);
+        }
         function front(message, heading) {
           clearTimeout(hide);
           clearTimeout(slow);
           shown = true;
+          waiting = false;
           best = 0;
           draw(0.04);
           head.textContent = heading || NAME;
+          head.className = heading ? '' : 'is-name';
           text.textContent = message;
           count.textContent = '';
           note.textContent = '';
@@ -160,30 +198,28 @@
         }
         button(0, null, 'Tải lại trò chơi');
         window.__mvBoot = {
-          // `k` 0..1 fills the ring (it never runs backwards within one wait); `detail` is the counter ("12 / 40")
+          // `k` 0..1 fills the line (it never runs backwards within one wait); `detail` is the counter ("12 / 40")
           step: function (message, k, detail) {
-            if (!shown || stuck) return;
+            if (!shown || stuck || waiting) return;
             heard = true;
             if (text.textContent !== message) text.textContent = message;
             count.textContent = detail || '';
             draw(k);
           },
           done: function () {
-            if (!shown || stuck) return;
-            shown = false;
-            opened = true;
-            clearTimeout(slow);
-            draw(1);
-            box.className = 'off';
-            hide = setTimeout(function () { if (!shown) box.style.display = 'none'; }, 600);
+            if (!shown || stuck || waiting) return;
+            if (gate && !opened) ask();
+            else open();
           },
+          // { ready: promise, sounding(): boolean, enter(): promise } — see ask()
+          gate: function (g) { if (!opened) gate = g; },
           fail: fail,
           // a stuck screen goes back to loading: what it waited for is there after all
           retry: function (message) { if (stuck) { stuck = false; front(message); } },
           // in front again: a zone change, entering or leaving the survival mode
           cover: function (message, heading) { if (!stuck) front(message, heading); },
           // a calm second line for a wait that turns out long ('' takes it away)
-          note: function (message) { if (shown && !stuck) note.textContent = message || ''; },
+          note: function (message) { if (shown && !stuck && !waiting) note.textContent = message || ''; },
           // small line in the corner of the title screen while the scene behind it is still loading ('' = gone)
           hint: function (message) {
             if (message) hint.lastChild.textContent = message;
