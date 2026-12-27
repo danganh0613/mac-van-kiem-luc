@@ -2,3 +2,5 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
 /assets/hdri/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/assets/fx/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
