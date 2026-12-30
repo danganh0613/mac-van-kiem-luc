@@ -1,0 +1,25 @@
+MẶC VÂN KIẾM LỤC
+© 2026 tác giả Mặc Vân Kiếm Lục. Giữ mọi quyền.
+Bản chính thức: https://macvankiemluc.pages.dev/
+
+Trò chơi này miễn phí để chơi tại trang chính thức. Việc tệp trò chơi tải được về trình duyệt không phải là giấy phép dùng lại.
+Khi chưa có văn bản đồng ý của tác giả, không được:
+  - đăng lại trò chơi hay một phần của nó ở trang, ứng dụng hoặc kho tệp khác;
+  - sửa, dịch ngược, tách mã, hình, nhạc, lời thoại, nhân vật để dùng vào sản phẩm khác;
+  - bán, gắn quảng cáo hoặc nhận là của mình.
+Được: chơi, quay phim, phát trực tiếp, chụp hình và viết bài về trò chơi.
+
+ENGLISH
+© 2026 the author of Mặc Vân Kiếm Lục. All rights reserved.
+Free to play at the official address. That a browser can fetch the files is no licence to reuse them: no copying to other sites,
+apps or repositories, no reuse of code, art, sound or text, no sale, no advertising, without the author's written consent.
+Playing, recording, streaming and writing about the game are welcome.
+
+PHẦN CỦA NGƯỜI KHÁC / THIRD-PARTY PARTS
+The notice above does not cover these. They belong to their makers and stay under their own terms:
+  - three.js: MIT License, © 2010-2024 Three.js Authors, https://threejs.org
+  - SMAA shaders (part of three.js examples): MIT License, © Jorge Jimenez and others
+  - Fonts: Be Vietnam Pro, Playfair Display, Noto Serif SC (subset): SIL Open Font License 1.1
+  - Textures and skies: Poly Haven and ambientCG, CC0 1.0 (assets/README.md)
+  - Head form of the heroes: fitted from Human Base Meshes, Blender Studio, CC0 1.0
+  - Some movements: a few joint angles adapted from the KungfuAthlete motion set (Hugging Face, LuluCao/KungfuAthleteBot)

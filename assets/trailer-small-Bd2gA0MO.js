@@ -1,0 +1,1 @@
+/*! Mặc Vân Kiếm Lục. © 2026 tác giả Mặc Vân Kiếm Lục, giữ mọi quyền. Bản chính thức: https://macvankiemluc.pages.dev/ . Phần của bên thứ ba: xem LICENSE.txt */const l=""+new URL("trailer-small-DiqkRlsF.mp4",import.meta.url).href;export{l as default};
